@@ -1,9 +1,9 @@
 ---
 layout: participant
-first-name: Ingrid
+first-name: Marvin
 last-name: Lundgren
-slug: ingrid-lundgren
-order: Lundgren-Ingrid
+slug: marvin-lundgren
+order: Lundgren-Marvin
 lie: false
 years: [2020, 2021, 2022]
 scores:
