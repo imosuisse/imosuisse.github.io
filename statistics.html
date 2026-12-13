@@ -1,0 +1,119 @@
+---
+layout: default
+title: Statistics
+---
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<h2>Statistics</h2>
+
+<h3>First Round Participation</h3>
+<canvas id="chart1"></canvas>
+
+<h3>Second Round Participation</h3>
+<canvas id="chart2"></canvas>
+
+<h3>Final Round and Selection Participation</h3>
+<canvas id="chart3"></canvas>
+
+{% assign first_round = site.exams | where: "round", "First Round" %}
+{% assign first_round_junior = site.exams | where: "round", "First Round Junior" %}
+{% assign second_round = site.exams | where: "round", "Second Round" %}
+{% assign second_round_junior = site.exams | where: "round", "Second Round Junior" %}
+{% assign final_round = site.exams | where: "round", "Final Round" %}
+{% assign selection = site.exams | where: "round", "Selection" %}
+
+<script>
+
+let col1 = '#ff0000';
+let col2 = '#ff9999';
+
+new Chart(document.getElementById('chart1'), {
+    type: 'line',
+    options: { responsive: true },
+    data: {
+        datasets: [
+            {
+                label: "Senior",
+                borderColor: col1,
+                tension: 0.3,
+                data: [
+                    {% for exam in first_round %}
+                        { x: "{{ exam.year }}", y: {{ exam.participant-count}} },
+                    {% endfor %}
+                ],
+            },
+
+            {
+                label: "Junior",
+                borderColor: col2,
+                tension: 0.3,
+                data: [
+                    {% for exam in first_round_junior %}
+                        { x: "{{ exam.year }}", y: {{ exam.participant-count}} },
+                    {% endfor %}
+                ],
+            },
+        ]
+    }
+});
+
+new Chart(document.getElementById('chart2'), {
+    type: 'line',
+    options: { responsive: true },
+    data: {
+        datasets: [
+            {
+                label: "Senior",
+                borderColor: col1,
+                tension: 0.3,
+                data: [
+                    {% for exam in second_round %}
+                        { x: "{{ exam.year }}", y: {{ exam.participant-count}} },
+                    {% endfor %}
+                ],
+            },
+            {
+                label: "Junior",
+                borderColor: col2,
+                tension: 0.3,
+                data: [
+                    {% for exam in second_round_junior %}
+                        { x: "{{ exam.year }}", y: {{ exam.participant-count}} },
+                    {% endfor %}
+                ],
+            },
+        ]
+    }
+});
+
+new Chart(document.getElementById('chart3'), {
+    type: 'line',
+    options: { responsive: true },
+    data: {
+        datasets: [
+            {
+                label: "Final",
+                borderColor: col1,
+                tension: 0.3,
+                data: [
+                    {% for exam in final_round %}
+                        { x: "{{ exam.year }}", y: {{ exam.participant-count}} },
+                    {% endfor %}
+                ],
+            },
+            {
+                label: "Selection",
+                borderColor: col2,
+                tension: 0.3,
+                data: [
+                    {% for exam in selection %}
+                        { x: "{{ exam.year }}", y: {{ exam.participant-count}} },
+                    {% endfor %}
+                ],
+            },
+        ]
+    }
+});
+</script>
+
