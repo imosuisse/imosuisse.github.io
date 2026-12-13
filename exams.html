@@ -3,6 +3,7 @@ layout: default
 title: Exams
 description: Browse past exam papers from Swiss Mathematical Olympiad competitions, including Second Round, Final Round, and Selection exams with complete results and participant rankings from 1997 onwards.
 languages: ["english", "german", "french", "italian"]
+lang-short: ["en", "de", "fr", "it"]
 ---
 
 <h2>Past Exams</h2>
@@ -13,6 +14,10 @@ languages: ["english", "german", "french", "italian"]
     <!-- A comprehensive history of the competition format can be found <a href = "/history/">here</a>. -->
 </p>
 
+<p>
+    Visualisations of participation numbers are found <a href = "/statistics/">here</a>.
+</p>
+
 <table class = "exams">
     <tr>
         <th>Year</th>
@@ -20,14 +25,11 @@ languages: ["english", "german", "french", "italian"]
         <th># Prob.</th>
         <th># Part.</th>
         <th>Winner(s)</th>
-        {% for lang in page.languages %}
-            <th class = "center">{{ lang | capitalize }}</th>
-        {% endfor %}
+        <th>Exam</th>
         <th>Sol.</th>
     </tr>
 
     {% assign exams = site.exams | sort: "path" | reverse %}
-
 
     {% assign current = 0 %}
     {% for exam in exams %}
@@ -36,7 +38,7 @@ languages: ["english", "german", "french", "italian"]
             <td>{% unless current == exam.year %} {{ exam.year }} {% endunless %}</td>
             {% assign current = exam.year %}
 
-            <td><a href = "{{ exam.url }}">{{ exam.round | split: ' ' | first }}</a></td>
+            <td><a href = "{{ exam.url }}">{{ exam.round }}</a></td>
             <td>{{ exam.problem-count }}</td>
             <td>{{ exam.participant-count }}</td>
 
@@ -49,20 +51,26 @@ languages: ["english", "german", "french", "italian"]
             </td>
 
             {% assign round = exam.round | replace: " ", "-" | downcase %}
-            {% for lang in page.languages %}
-                {% assign name = round | append: "-" | append: exam.year | append: "-" | append: lang | append: ".pdf" %}
+
+            <td class = "center">
+            {% for j in (0..3) %}
+                {% assign name = round | append: "-" | append: exam.year | append: "-" | append: page.languages[j] | append: ".pdf" %}
                 {% assign file = site.static_files | where: "name", name | first %}
-                <td class = "center">
-                    {% if file %}
-                        <a href = "{{ file.path }}">pdf</a></td>
-                    {% endif %}
-                </td>
+                {% if file %}
+                    <a href = "{{ file.path }}">{{ page.lang-short[j] }}</a>
+                {% else %}
+                    --
+                {% endif %}
             {% endfor %}
+            </td>
+
             {% assign name = round | append: "-" | append: exam.year | append: "-" | append: "solution.pdf" %}
             {% assign file = site.static_files | where: "name", name | first %}
-            <td class "center">
+            <td class = "center">
                 {% if file %}
-                    <a href = "{{ file.path }}">pdf</a></td>
+                    <a href = "{{ file.path }}">pdf</a>
+                {% else %}
+                    --
                 {% endif %}
             </td>
         </tr>
