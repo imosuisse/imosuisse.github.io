@@ -16,13 +16,21 @@ languages: ["english", "german", "french", "italian"]
         {% endif %}
     {% endfor %}
 </p>
-{% assign problems = site.problems | where: "year", page.year | where: "round", "Second Round" %}
+
+{% assign all_problems = site.problems | where: "year", page.year | where: "round", "Second Round" %}
+{% assign problems = "" | split: "," %}
+{% for item in all_problems %}
+  {% assign last_char = item.number | slice: -1, 1 %}
+  {% unless last_char == "0" %}
+    {% assign problems = problems | push: item %}
+  {% endunless %}
+{% endfor %}
 
 {% if problems.size != page.problem-count %}
     ERROR: PROBLEM COUNT MISSMATCH
 {% endif %}
 
-<h3>Distribution</h3>
+<h3>Distribution of the Top 50</h3>
 
 <div class="overflow-wrapper" id="distribution-container"></div>
 
