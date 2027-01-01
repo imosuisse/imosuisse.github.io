@@ -4,7 +4,7 @@ first-name: Annika
 last-name: Oehri
 slug: annika-oehri
 order: Oehri-Annika
-lie: false
+lie: true
 years: [2017]
 scores:
   - [3, 1, 0, 0, 0, 0, 0, 0, 2, 6]

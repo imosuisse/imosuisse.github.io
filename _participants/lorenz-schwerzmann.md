@@ -1,9 +1,9 @@
 ---
 layout: participant
-first-name: Lorena
+first-name: Lorenz
 last-name: Schwerzmann
-slug: lorena-schwerzmann
-order: Schwerzmann-Lorena
+slug: lorenz-schwerzmann
+order: Schwerzmann-Lorenz
 lie: false
 years: [2019, 2020]
 scores:

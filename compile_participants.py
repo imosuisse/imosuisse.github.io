@@ -16,6 +16,7 @@ lie_participants = [
     "robert-meier",
     "tim-stockwell",
     "gabriela-binder",
+    "annika-oehri",
 ]
 
 import os
